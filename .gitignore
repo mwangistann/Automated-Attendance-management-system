@@ -1,0 +1,18 @@
+# Local environment and editor files
+.env
+.vscode/
+.idea/
+
+# Dependency/cache folders
+vendor/
+node_modules/
+
+# Logs, temp files, and OS metadata
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
+
+# One-time/local helper pages
+setup.php
+test.php
