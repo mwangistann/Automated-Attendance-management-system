@@ -3127,12 +3127,25 @@ function socialLogin(provider) {
 
     // Role-based nav visibility
     document.querySelectorAll('.nav-item').forEach(n => n.style.display = '');
+
     if (user.role === 'Employee') {
+      // Employees can only see: Dashboard, Mark Attendance, Attendance Records, Notifications, Meetings
       document.querySelectorAll('.nav-item').forEach(n => {
-        if (n.textContent.includes('Users') || n.textContent.includes('Settings'))
+        const text = n.textContent.trim();
+        if (text.includes('Users') || text.includes('Reports') || text.includes('Settings')) {
           n.style.display = 'none';
+        }
+      });
+    } else if (user.role === 'Manager') {
+      // Managers can see everything except Settings
+      document.querySelectorAll('.nav-item').forEach(n => {
+        const text = n.textContent.trim();
+        if (text.includes('Settings')) {
+          n.style.display = 'none';
+        }
       });
     }
+    // Admins can see everything
 
     // Hide login screen
     document.getElementById('login-screen').classList.add('hidden');
@@ -3253,13 +3266,28 @@ function applyUserToUI(user) {
   document.querySelector('.sidebar-footer .user-role').textContent = user.role_name;
   document.querySelector('.sidebar-footer .avatar').textContent    = user.initials ||
     (user.first_name[0] + user.last_name[0]).toUpperCase();
+
+  // Role-based navigation visibility
   document.querySelectorAll('.nav-item').forEach(n => n.style.display = '');
+
   if (user.role_name === 'Employee') {
+    // Employees can only see: Dashboard, Mark Attendance, Attendance Records, Notifications, Meetings
     document.querySelectorAll('.nav-item').forEach(n => {
-      if (n.textContent.includes('Users') || n.textContent.includes('Settings'))
+      const text = n.textContent.trim();
+      if (text.includes('Users') || text.includes('Reports') || text.includes('Settings')) {
         n.style.display = 'none';
+      }
+    });
+  } else if (user.role_name === 'Manager') {
+    // Managers can see everything except Settings
+    document.querySelectorAll('.nav-item').forEach(n => {
+      const text = n.textContent.trim();
+      if (text.includes('Settings')) {
+        n.style.display = 'none';
+      }
     });
   }
+  // Admins can see everything (no hides)
 }
 
 async function doLogout() {
